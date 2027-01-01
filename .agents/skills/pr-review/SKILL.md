@@ -6,7 +6,7 @@ description: talk-archive の PR 差分を実装内容の妥当性観点（セ�
 # PR 差分レビュー
 
 指定された PR の差分を「実装内容の妥当性」の観点でレビューする。
-`AGENTS.md` / `docs/ai/ai-collaboration.md` の Codex の役割（レビュー担当）の実行版。
+`docs/ai/ai-collaboration.md` に沿い、比較元・対象 SHA・前回の指摘を確認して1ラウンド分を独立評価する。自分が実装・修正した差分なら別セッションへ引き継ぐ。
 
 ## 対象の特定と情報収集
 
@@ -17,7 +17,7 @@ description: talk-archive の PR 差分を実装内容の妥当性観点（セ�
 
 ### Migration 差分がある場合
 
-- `.agents/skills/migration-check/SKILL.md` を読み、対象 migration のローカル適用、SQL、型、docs を検証する
+- `.claude/skills/migration-check/SKILL.md` に沿って対象 migration のローカル適用、SQL、型、docs の証跡を確認する。ローカル DB 消去を伴う操作は対象と許可を確認し、読み取り専用の評価では実行せず不足を報告する
 - 適用失敗、または対象 timestamp が Local の migration 履歴に存在しない場合は原則 P1 とする
 - Docker / Supabase CLI が利用できず実行できない場合は成功扱いにしない。環境要因自体は指摘にせず、未確認の項目と理由を「補足」に記載する
 - 「補足」には、対象ファイル、reset、migration list、SQL チェックリスト、型 / docs 同期の各結果を、`成功 / 失敗 / 未確認` のいずれかとともに記載する
@@ -82,7 +82,5 @@ description: talk-archive の PR 差分を実装内容の妥当性観点（セ�
 
 ## 出力先
 
-- 既定では PR にコメントとして投稿する（`gh pr comment <N> --body-file <一時ファイル>`）。
-  投稿後、投稿した内容の要約と PR コメントの URL を会話にも提示する
-- 「会話だけでいい」「コメントしないで」など明示された場合のみ、投稿せず会話出力に留める
-- カレントブランチ比較（PR が存在しない）場合は投稿先がないため会話に出力する
+- 対象 SHA、指摘ごとの要修正／提案、前回指摘の状態、受入条件・検証の不足を進行役または会話に返す。
+- この評価では修正・投稿を行わない。進行役が許可範囲で PR に記録する。

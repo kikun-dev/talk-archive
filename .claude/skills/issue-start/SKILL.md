@@ -1,13 +1,13 @@
 ---
 name: issue-start
-description: GitHub Issueを起点に実装を開始する。「#123に着手」「Issue #123を始めて」「この Issue やって」などで使う。Issue読解→設計確認（Decision未確定なら確定を促す）→ブランチ作成→層ごとの実装計画の提示まで行う。
+description: GitHub Issueを読み、設計判断・着手可否と層ごとの実装計画を会話で提示する。読み取り専用。
 argument-hint: "<Issue番号>"
 ---
 
 # Issue 着手（実装前作業計画）
 
 「Plan → Design → Implement → Verify」（`CLAUDE.md` / `AGENTS.md` 共通の基本スタイル）の入口部分を実行する。Claude / Codex 共用スキル。
-このスキルの完了時点は「実装を始められる状態」であり、実装そのものはこの後に続ける。
+編集・投稿・ブランチの作成や切替は行わない。実装依頼の場合も、計画を呼び出し元に返す。
 
 ## 手順
 
@@ -21,26 +21,20 @@ argument-hint: "<Issue番号>"
 
 - Issue に Design notes（Options / Recommendation / Trade-offs）があり **Decision が空欄**の場合:
   - 推奨案と根拠を提示し、ユーザーに決定を求める
-  - 決定したら `gh issue edit` で Issue の Decision 欄に追記する（設計の一次情報は Issue に残す — `docs/ai/ai-collaboration.md`）
+  - 決定済みなら Issue の Decision 欄への追記案を示す
 - Design notes が無いが設計判断が必要な変更（新規ライブラリ・層構造・データモデル・重要 UX）の場合:
-  - 設計提案フォーマット（`CLAUDE.md`）で Options を整理し、Issue に追記してから進める
+  - 設計提案フォーマット（`rules/project.md`）で Options を整理し、Issue の追記案を示す
 - 設計判断が不要な単純な変更なら、このステップはスキップする
 
 ### 3. 実装パターンの下調べ
 
-- `rules/architecture.md`（層責務・依存方向・命名規則）と `CLAUDE.md` の実装ガイドラインを確認する
+- `rules/architecture.md`（層責務・依存方向・命名規則）と `rules/project.md` の実装ガイドラインを確認する
 - 類似の既存実装を探し、従うべきパターンを特定する
   （例: CRUD 追加なら既存ドメインの `src/types/` → `src/repositories/` → `src/usecases/` →
   `src/app/` の Server Actions / フォームの一式、
   DB 変更なら `/migration` スキルの手順、メディア扱いなら signed URL + attachment のパターン）
 
-### 4. ブランチ作成
-
-- `git fetch origin main` 後、`origin/main` から作成する
-- 命名規約: `feature/<Issue番号>-<kebab-slug>`（例: `feature/120-pending-media-records`）
-- バグ修正は `fix/<Issue番号>-<slug>`、リファクタは `refactor/<Issue番号>-<slug>`
-
-### 5. 実装計画の提示
+### 4. 実装計画の提示
 
 以下を含む計画を会話で提示する（長大な計画を Issue に貼らない。設計判断だけ Issue に残す）:
 
@@ -56,5 +50,5 @@ argument-hint: "<Issue番号>"
 ## 完了条件
 
 - Decision が確定している（または不要と判断した理由を明示している）
-- 作業ブランチが作成されている
+- 計画承認・着手許可・許可された操作を別々に示し、未決なら保留理由を提示している
 - Acceptance Criteria と対応した実装計画が提示されている

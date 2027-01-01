@@ -1,13 +1,13 @@
 ---
 name: pr
-description: プロジェクトのPRテンプレートに沿ってPull Requestを作成する。「PR作って」「PRにして」「プルリク作成」などで使う。ブランチ確認→typecheck/lint/test→日本語本文（Closes #N）→gh pr createまで一括で行う。
+description: PR本文案の作成または許可されたPR作成。本文だけの場合は投稿しない。
 argument-hint: "[関連Issue番号] [--draft]"
 ---
 
 # PR 作成
 
 `.github/PULL_REQUEST_TEMPLATE.MD` に沿って PR を作成する。Claude / Codex 共用スキル。
-`docs/ai/ai-collaboration.md` のワークフロー手順3の実行版。
+`docs/ai/ai-collaboration.md` に従う。本文だけなら既存の証跡と差分から手順3の案を会話に返して終了する。ブランチやファイルを変更せず、検証の再実行や投稿もしない。
 
 ## 引数
 
@@ -34,26 +34,27 @@ argument-hint: "[関連Issue番号] [--draft]"
 - **Why / Background**: 関連 Issue の背景を要約
 - **What / Summary**: ユーザー視点の箇条書き
 - **Scope / Impact**: 影響する画面・API・データ / 影響しないもの / 破壊的変更の有無
-- **Related Issues**: `Closes #N`（原則必須。1 Issue = 1 PR — `docs/development.md`。
-  例外は設計判断を含まない定期メンテナンス PR のみ。該当する場合はその旨を本文に書く）
+- **Related Issues**: 関連 Issue 必須。完了範囲を満たす場合は `Closes #N`（1 Issue = 1 PR）
 - **DB / Migration**: DB 変更があるときだけ記載。無ければセクションごと「変更なし」と明記
 - **Test Plan**: 実施した検証を正直に書く。未実施項目は理由付きで「未実施」とする
-  （実行していないテストを「通った」と書かない — `CLAUDE.md`）。
+  （実行していないテストを「通った」と書かない — `docs/development.md`）。
   新規実装は TDD 前提（`docs/development.md`）のため、追加・更新したテストを必ず記載する。
   テストを追加していない場合はその理由を書く
 - **Screenshots**: UI 変更時のみ
 - **Review Notes**: 見てほしい点を優先順に
 - **Checklist**: 各項目を実際に確認してからチェックする
-- テンプレート末尾のフッター行（🤖 Generated with Claude Code / ✅ Human-checked）は残す
+- 実際の担当や本人の確認状況と一致しないフッターは省く。受入条件別の証跡、独立レビュー履歴、マージ判定（初期値は保留）を補う
 
 ### 4. PR 作成
+
+- push・作成の許可と既存 PR を確認し、未許可なら案まで、作成済みなら重複作成しない
 
 - push 済みでなければ `git push -u origin <ブランチ名>`（force push はしない）
 - 本文は scratchpad に書き出し、`gh pr create --title "<タイトル>" --body-file <ファイル>` で作成する
 - タイトルはコミット規約に合わせた日本語（例: `feat: レコードにメディアを後から添付できるようにする`）
-- 作成後は PR URL を提示する（レビューは Codex が担当 — `docs/ai/ai-collaboration.md`）
+- 作成後は PR URL を提示し、CI と別セッションの独立レビューを確認する
 
 ## 完了条件
 
 - typecheck / lint / test が通った状態で PR が作成されている
-- 本文がテンプレート準拠で、`Closes #N` を含む（例外時は理由を明記）
+- 本文がテンプレートに準拠し、関連 Issue を含む
