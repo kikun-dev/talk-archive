@@ -31,7 +31,7 @@ description: talk-archive の PR 差分を実装内容の妥当性観点（セ�
 ## レビュー観点
 
 - **セキュリティ**: 認証・認可チェックの漏れ、RLS との整合（本人データのみ・`user_id` スコープ）、
-  入力バリデーションの欠落（入力境界で必ず検証 — `AGENTS.md`）、secrets の混入、
+  入力バリデーションの欠落（入力境界で必ず検証 — `rules/project.md`）、secrets の混入、
   `SUPABASE_SERVICE_ROLE_KEY` のクライアント側流出、Storage の公開 URL 利用（signed URL 前提 — `docs/database.md`）
 - **設計整合性**: `rules/architecture.md`（UI → UseCase → Repository の一方向依存、層責務）と
   ADR（`docs/decisions/`）への準拠。既存パターン（atomic RPC、participant 差分更新、signed URL 経由のメディア表示等）からの不要な逸脱
@@ -41,7 +41,12 @@ description: talk-archive の PR 差分を実装内容の妥当性観点（セ�
 ## 出力形式（必ずこの形式にする）
 
 ```markdown
-セルフレビュー結果（観点: セキュリティ / 設計整合性 / パフォーマンス / 将来拡張性）
+独立レビュー結果（観点: セキュリティ / 設計整合性 / パフォーマンス / 将来拡張性）
+
+- ラウンド・担当: R<番号> / <独立担当>
+- 比較元・対象: <base SHA> → <対象 SHA または固定差分>
+- 前回指摘: <解消・残存・新規>
+- 受入条件と検証: <確認結果と未確認事項>
 
 ## P0
 
