@@ -9,7 +9,7 @@ body:
       label: 背景
       description: なぜ必要か（現状の課題/きっかけ）
       placeholder: |
-        例）推し活イベントの出費をイベント単位で把握したいが、現状タグが弱い
+        例）検索結果から過去のトークを開いたとき、該当箇所を見失う
     validations:
       required: true
 
@@ -37,11 +37,10 @@ body:
     id: acceptance_criteria
     attributes:
       label: Acceptance Criteria（受け入れ条件）
-      description: “完了”を客観的に判定できる条件
+      description: 利用者が確認できる期待結果を書く。ID と検証方法は既知の範囲で記入し、着手前に確定する。
       placeholder: |
-        - [ ] ◯◯ができる
-        - [ ] バリデーション：◯◯
-        - [ ] エッジケース：◯◯
+        - [ ] SEARCH-AC-01 検索結果を開くと該当トークが画面内に表示される
+          検証方法　ブラウザで離れた日付の結果を選び、表示位置を確認する
     validations:
       required: true
 
@@ -71,7 +70,7 @@ body:
         - 推奨：
 
         ## Trade-offs
-        - 
+        -
 
         ## Decision
         - （決定したらここに残す）
@@ -83,10 +82,8 @@ body:
     attributes:
       label: Tasks（実装タスク）
       placeholder: |
-        - [ ] UI
-        - [ ] UseCase
-        - [ ] Data
-        - [ ] テスト
-        - [ ] ドキュメント更新（必要なら）
+        - [ ] 既存仕様を確認し、各条件の検証方法を決める
+        - [ ] 先行テストと実装（UI / UseCase / Data）
+        - [ ] 関連資料を更新し、PR に検証結果を残す
     validations:
       required: false
