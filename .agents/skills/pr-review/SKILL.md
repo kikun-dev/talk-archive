@@ -10,9 +10,9 @@ description: talk-archive の PR 差分を実装内容の妥当性観点（セ�
 
 ## 対象の特定と情報収集
 
-1. PR 番号が指定されていれば `gh pr view <N>` で概要・本文・関連 Issue を確認し、`gh pr diff <N>` で差分を取得する
+1. PR 番号があれば `gh pr view <N> --json title,body,headRefOid,baseRefName,comments,reviews,statusCheckRollup` で本文・履歴・CI を確認する。`gh api repos/{owner}/{repo}/pulls/<N> --jq '[.base.sha,.head.sha]'` で比較元と対象を記録し、`gh pr diff <N>` の取得後も同じ組か照合する。変わっていれば差分と証跡を取り直す
 2. PR 番号がなければ最新の比較元を確認して SHA を固定し、`git diff <base>...HEAD` を対象にする。ローカルの main が古い場合はそのまま使わない
-3. 関連 Issue（Closes / Related）と決定コメント・機能資料を読み、承認範囲と期待結果を確認する
+3. 関連 Issue（Closes / Related）を `gh issue view <Issue番号> --json title,body,labels,comments` で取得し、決定コメント・機能資料と照合して承認範囲と期待結果を確認する
 4. PR / base 差分に `^supabase/migrations/[0-9]{14}_.+\.sql$` と一致するファイルがあれば、毎回 `migration-check` スキルを実行する
 
 ### Migration 差分がある場合

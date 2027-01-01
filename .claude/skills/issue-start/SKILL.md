@@ -13,7 +13,7 @@ argument-hint: "<Issue番号>"
 
 ### 1. Issue の読解と文脈収集
 
-- `gh issue view <N> --comments` で本文・ラベル・決定コメントを読む
+- `gh issue view <N> --json title,body,labels,comments` で本文・ラベル・決定コメントを読む
 - 本文が参照するドキュメント（`docs/` 配下、ADR）と関連 Issue（前提・後続）を読む
 - 前提 Issue が未完了の場合は、着手可能かユーザーに確認する
 
