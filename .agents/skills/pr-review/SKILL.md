@@ -6,7 +6,7 @@ description: talk-archive の PR 差分を実装内容の妥当性観点（セ�
 # PR 差分レビュー
 
 指定された PR の差分を「実装内容の妥当性」の観点でレビューする。
-`AGENTS.md` / `docs/ai/ai-collaboration.md` の Codex の役割（レビュー担当）の実行版。
+`docs/ai/ai-collaboration.md` に沿い、比較元・対象 SHA・前回の指摘を確認して1ラウンド分を独立評価する。自分が実装・修正した差分なら別セッションへ引き継ぐ。
 
 ## 対象の特定と情報収集
 
@@ -17,7 +17,7 @@ description: talk-archive の PR 差分を実装内容の妥当性観点（セ�
 
 ### Migration 差分がある場合
 
-- `.agents/skills/migration-check/SKILL.md` を読み、対象 migration のローカル適用、SQL、型、docs を検証する
+- `.claude/skills/migration-check/SKILL.md` に沿って対象 migration のローカル適用、SQL、型、docs の証跡を確認する。ローカル DB 消去を伴う操作は対象と許可を確認し、読み取り専用の評価では実行せず不足を報告する
 - 適用失敗、または対象 timestamp が Local の migration 履歴に存在しない場合は原則 P1 とする
 - Docker / Supabase CLI が利用できず実行できない場合は成功扱いにしない。環境要因自体は指摘にせず、未確認の項目と理由を「補足」に記載する
 - 「補足」には、対象ファイル、reset、migration list、SQL チェックリスト、型 / docs 同期の各結果を、`成功 / 失敗 / 未確認` のいずれかとともに記載する
@@ -31,7 +31,7 @@ description: talk-archive の PR 差分を実装内容の妥当性観点（セ�
 ## レビュー観点
 
 - **セキュリティ**: 認証・認可チェックの漏れ、RLS との整合（本人データのみ・`user_id` スコープ）、
-  入力バリデーションの欠落（入力境界で必ず検証 — `AGENTS.md`）、secrets の混入、
+  入力バリデーションの欠落（入力境界で必ず検証 — `rules/project.md`）、secrets の混入、
   `SUPABASE_SERVICE_ROLE_KEY` のクライアント側流出、Storage の公開 URL 利用（signed URL 前提 — `docs/database.md`）
 - **設計整合性**: `rules/architecture.md`（UI → UseCase → Repository の一方向依存、層責務）と
   ADR（`docs/decisions/`）への準拠。既存パターン（atomic RPC、participant 差分更新、signed URL 経由のメディア表示等）からの不要な逸脱
@@ -41,7 +41,12 @@ description: talk-archive の PR 差分を実装内容の妥当性観点（セ�
 ## 出力形式（必ずこの形式にする）
 
 ```markdown
-セルフレビュー結果（観点: セキュリティ / 設計整合性 / パフォーマンス / 将来拡張性）
+独立レビュー結果（観点: セキュリティ / 設計整合性 / パフォーマンス / 将来拡張性）
+
+- ラウンド・担当: R<番号> / <独立担当>
+- 比較元・対象: <base SHA> → <対象 SHA または固定差分>
+- 前回指摘: <解消・残存・新規>
+- 受入条件と検証: <確認結果と未確認事項>
 
 ## P0
 
@@ -82,7 +87,5 @@ description: talk-archive の PR 差分を実装内容の妥当性観点（セ�
 
 ## 出力先
 
-- 既定では PR にコメントとして投稿する（`gh pr comment <N> --body-file <一時ファイル>`）。
-  投稿後、投稿した内容の要約と PR コメントの URL を会話にも提示する
-- 「会話だけでいい」「コメントしないで」など明示された場合のみ、投稿せず会話出力に留める
-- カレントブランチ比較（PR が存在しない）場合は投稿先がないため会話に出力する
+- 対象 SHA、指摘ごとの要修正／提案、前回指摘の状態、受入条件・検証の不足を進行役または会話に返す。
+- この評価では修正・投稿を行わない。進行役が許可範囲で PR に記録する。

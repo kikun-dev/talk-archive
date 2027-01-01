@@ -1,6 +1,6 @@
 ---
 name: deps-update
-description: 依存パッケージを更新する。「依存更新して」「パッケージ更新」「pnpm update」などで使う。pnpm outdatedの確認→semver範囲内の更新→typecheck/lint/test/build→更新サマリー付きPR作成まで一括で行う。
+description: 依存パッケージの候補を調査し、許可された範囲で更新・検証する。
 argument-hint: "[--major]（メジャー更新も含める場合）"
 ---
 
@@ -17,12 +17,12 @@ argument-hint: "[--major]（メジャー更新も含める場合）"
 
 ### 1. 現状把握
 
-- `main` から `chore/deps-update-YYYYMMDD` ブランチを作成する
 - `pnpm outdated` で更新候補を一覧し、patch / minor / major に分類して提示する
+- 調査のみならここで終了する。更新前に計画承認・着手許可・対象の版を確認し、`docs/development.md` に従い作業ブランチを用意する
 
 ### 2. 更新
 
-- **patch / minor**: `pnpm update` で semver 範囲内を更新する
+- **patch / minor**: 許可された対象と版に絞って更新する。固定版を維持し、範囲外の変更が必要なら先に相談する
 - **major**（`--major` 指定時のみ）: 1パッケージずつ更新する
   - 更新前に breaking changes を確認する（リリースノート・migration ガイド）
   - 特に `next` / `react` / `@supabase/*` / `tailwindcss` は影響が大きいため、
@@ -35,8 +35,7 @@ argument-hint: "[--major]（メジャー更新も含める場合）"
 
 - `pnpm typecheck && pnpm lint && pnpm test && pnpm build`
 
-失敗した場合は原因パッケージを特定し、そのパッケージだけ更新を除外（バージョンを戻す）して
-残りで通す。除外したものは PR に「保留」として理由付きで記録する。
+失敗した場合は原因を特定する。除外が許可され、自分の変更だけを分離できる場合に限り該当更新を戻す。残った差分で必須検証を再実行し、除外したものは「保留」として理由を記録する。
 
 ### 4. PR 作成
 
@@ -54,10 +53,9 @@ argument-hint: "[--major]（メジャー更新も含める場合）"
 |---|---|---|
 ```
 
-- 依存更新は設計判断を含まない定期メンテナンス PR のため、`Closes #N` は不要
-  （Related があれば書く）。PR 本文に定期メンテナンスである旨を書く
+- 関連 Issue を明記する。PR 作成が未許可なら会話に本文案を返す
 
 ## 完了条件
 
 - 更新後に typecheck / lint / test / build が通っている
-- 更新・保留の内訳が PR に記録されている
+- 更新・保留の内訳が PR または本文案に記録されている
