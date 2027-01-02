@@ -34,9 +34,10 @@ body:
     id: acceptance_criteria
     attributes:
       label: 完了条件
+      description: 維持する振る舞いを書く。ID と変更前後の比較方法は着手前に確定する。
       placeholder: |
-        - [ ] 振る舞い不変（確認方法：）
-        - [ ] テストが通る
+        - [ ] TIMELINE-AC-04 同一の入力に対するトークの表示順が変わらない
+          検証方法　同一データで変更前後の表示順を配列のまま比較する
     validations:
       required: true
 

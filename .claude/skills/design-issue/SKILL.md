@@ -54,8 +54,8 @@ description: GitHub Issueテンプレートとプロジェクト共通ルール�
 - Feature: 背景 / Goals / Non-goals / Acceptance Criteria / Constraints / Design notes / Tasks
 - Refactor: 背景 / スコープ / リスク・影響範囲 / 完了条件 / Tasks
 - Decision: Context / Options / Evaluation / Decision / Consequences / ADR昇格
-- Bug: 概要 / 再現手順 / 期待する挙動 / 実際の挙動 / 環境情報 / 修正方針メモ
-- Chore: テンプレートがないため、内容に必要な見出しを使う。共通設計提案フォーマットが必要な場合はそのまま使う。
+- Bug: 概要 / 再現手順 / 期待する挙動 / 実際の挙動 / 環境情報 / 修正方針メモ / 受入条件・回帰確認（任意）
+- Chore: テンプレートなし。目的・範囲・対象外・必要な Decision・受入条件・検証方法を基本とする。
 
 テンプレートの固定文、特にFeatureの `Constraints` 初期値を勝手に書き換えない。
 
@@ -95,6 +95,8 @@ description: GitHub Issueテンプレートとプロジェクト共通ルール�
 
 ### 5. Acceptance Criteriaと実装計画を書く
 
+- Decision 単独なら判断と影響を記し、実装用の欄は増やさない。その他は `docs/development.md` の「受入条件の追跡」に従い、既存資料・Issue を検索して同じ ID を使う。新規には未使用の ID を提案し、監査 Finding ID とは分ける。
+- 期待結果と検証方法を条件ごとに対応付ける。Bug は再現・回帰確認、Refactor は維持する挙動と前後比較を示す。起票時に不明な ID・検証方法は未確定とし、着手計画で補う。Bug の追加欄は任意。
 - Acceptance Criteriaまたは完了条件は、完了を客観的に判断できる条件にする。
 - ユーザーに観察可能な結果、対象範囲、重要な状態、回帰防止、必要な検証を含める。
 - 特定のUI実装方法、コンポーネント構造、ライブラリ、内部APIを、設計判断なしに固定しない。

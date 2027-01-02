@@ -55,3 +55,14 @@ body:
       description: 原因仮説・影響範囲・暫定対応など
     validations:
       required: false
+
+  - type: textarea
+    id: acceptance_criteria
+    attributes:
+      label: 受入条件・回帰確認（任意）
+      description: 起票時は省略可。修正着手前に期待する挙動を ID と結び、再現テストや代替の検証方法を決める。
+      placeholder: |
+        - [ ] EML-AC-03 画像取得に失敗しても本文の登録結果と画像の未取得状態が分かる
+          検証方法　画像取得失敗の再現テストを残し、結果画面でも確認する
+    validations:
+      required: false

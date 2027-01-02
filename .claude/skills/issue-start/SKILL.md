@@ -13,7 +13,7 @@ argument-hint: "<Issue番号>"
 
 ### 1. Issue の読解と文脈収集
 
-- `gh issue view <N>` で本文・ラベル・コメントを読む
+- `gh issue view <N> --json title,body,labels,comments` で本文・ラベル・決定コメントを読む
 - 本文が参照するドキュメント（`docs/` 配下、ADR）と関連 Issue（前提・後続）を読む
 - 前提 Issue が未完了の場合は、着手可能かユーザーに確認する
 
@@ -36,12 +36,14 @@ argument-hint: "<Issue番号>"
 
 ### 4. 実装計画の提示
 
-以下を含む計画を会話で提示する（長大な計画を Issue に貼らない。設計判断だけ Issue に残す）:
+`docs/development.md` の「受入条件の追跡」に従い、今回の条件を機能資料や承認済みの範囲と照合する。既存 Issue に ID がない場合は同じ条件の ID を検索し、なければ採番案を会話で示す。重複・矛盾・期待値の不足は未決として明示し、勝手に Issue を編集しない。
+
+以下を含む計画を会話で提示する。条件ごとに ID、期待結果、先行テスト、CI で確認できる範囲と追加確認、更新対象の資料を示す。
 
 - **実装順序**: 依存方向に沿って下から（migration → types → repository → usecase → UI/actions）
 - **テスト計画（TDD 前提）**: 原則 TDD で実装する（`docs/development.md` のテスト方針）。
-  Acceptance Criteria をテストケース（Vitest / Testing Library）に翻訳して計画に含め、
-  各ステップで「先に失敗するテストを書く → 実装で通す → リファクタ」の順で進める
+  自動化できる条件は Vitest / Testing Library 等で意図した失敗 → 実装 → 整理の順に進める。
+  テスト先行が難しい場合は理由と代替手段を示す。仕様を変えない文書では Issue と PR で追跡できる。
 - **変更ファイル一覧**（見込み）と各変更の要点
 - **検証計画**: typecheck / lint / test + 手動確認手順（Issue の Acceptance Criteria と対応させる）
 - **PR 分割方針**: 差分が大きくなる場合はどこで切るか（1 Issue = 1 PR、PRは小さく — `docs/development.md`）
@@ -49,6 +51,6 @@ argument-hint: "<Issue番号>"
 
 ## 完了条件
 
-- Decision が確定している（または不要と判断した理由を明示している）
+- Decision の確定・不要の根拠または未決事項と保留理由を示している
 - 計画承認・着手許可・許可された操作を別々に示し、未決なら保留理由を提示している
 - Acceptance Criteria と対応した実装計画が提示されている
