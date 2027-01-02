@@ -13,6 +13,8 @@
 
 承認済み計画の実装は `implement`、PR 本文案・作成・更新は `pr`、引き継ぎは `handoff`。独立レビューの進行・担当選定は `review`、差分の独立評価1回は `pr-review`、既存指摘の修正は `review-fix`。評価だけなら修正・投稿しない。
 
+[保守・改善](docs/ai/maintenance.md)では、設計判断の記録は `adr`、コードや設計の横断監査は `audit`、画面のデザイン監査は `design-audit`。依存更新の調査・実施は `deps-update`、実装と資料の差異は `doc-sync`、振る舞いを維持する構造改善は `refactor` を選ぶ。
+
 ## アーキテクチャ前提（A運用）
 
 層の責務と依存方向は [アーキテクチャ規約](rules/architecture.md) を参照する。

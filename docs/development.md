@@ -6,6 +6,8 @@ WSL では必要に応じて nvm を読み込み、`.nvmrc` の Node.js 24 と p
 
 [共通手順](ai/harness.md)、[案件規約](../rules/project.md)、[AI 協業](ai/ai-collaboration.md)に従い、Plan → Design → Implement → Verify で進める。1 Issue = 1 PR。承認と着手許可の確認後、既存ブランチ・PR・未コミット変更を調べ、新規なら最新の origin/main から `feature/<番号>-<slug>`（修正は fix、構造改善は refactor、保守は chore）を作る。
 
+ADR、監査、依存更新、資料同期、リファクタでは[案件の保守手順](ai/maintenance.md)も確認する。
+
 ## 設計相談と着手計画
 
 [利用できる入口](ai/harness.md)から目的に合わせて選ぶ。相談では目標・対象外・維持する動作を整理し、[案件規約](../rules/project.md)に沿って代替案、推奨理由と見直し条件を示す。必要に応じて本人専用の利用範囲、本文・添付の保全と復旧、Supabase・Vercel の制約や費用、モバイル操作、[プロダクト方針](../PRODUCT.md)・[デザイン基準](../DESIGN.md)を確認する。
