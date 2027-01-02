@@ -6,6 +6,16 @@ WSL では必要に応じて nvm を読み込み、`.nvmrc` の Node.js 24 と p
 
 [共通手順](ai/harness.md)、[案件規約](../rules/project.md)、[AI 協業](ai/ai-collaboration.md)に従い、Plan → Design → Implement → Verify で進める。1 Issue = 1 PR。承認と着手許可の確認後、既存ブランチ・PR・未コミット変更を調べ、新規なら最新の origin/main から `feature/<番号>-<slug>`（修正は fix、構造改善は refactor、保守は chore）を作る。
 
+## 設計相談と着手計画
+
+[利用できる入口](ai/harness.md)から目的に合わせて選ぶ。相談では目標・対象外・維持する動作を整理し、[案件規約](../rules/project.md)に沿って代替案、推奨理由と見直し条件を示す。必要に応じて本人専用の利用範囲、本文・添付の保全と復旧、Supabase・Vercel の制約や費用、モバイル操作、[プロダクト方針](../PRODUCT.md)・[デザイン基準](../DESIGN.md)を確認する。
+
+着手計画では次の順に確認し、結果を会話に返す。
+
+1. `gh issue view <番号> --json title,body,labels,comments` で決定コメントも読む。参照資料・ADR・前提と後続 Issue・既存 PR を照合し、先行変更なしで実装と検証が完結するかを示す。Decision が未決なら比較案と本人の判断事項、決定済みなら必要な追記案、不要なら理由を示す。
+2. [層構造](../rules/architecture.md)と類似実装・呼び出し元を調べ、該当する層だけ migration → types → repository → usecase → UI / Server Actions の順に変更ファイルと作業を示す。DB の場合は migration 手順、メディアは signed URL と添付処理を確認する。
+3. 下記の受入条件ごとに期待値・先行テスト・CI の範囲・追加確認・更新資料を対応付ける。ID がなければ既存条件を探して補完案を示す。前提・リスク・不確定事項、1 Issue = 1 PR に沿う分割案を添え、計画承認・着手許可・許可された操作を分けて返す。
+
 ## テスト方針
 
 - 振る舞い単位で受入条件、検証方法、TDD の適用範囲を計画する。機能資料・Issue・該当するテスト名・PR で同じ ID を使う。仕様変更のない文書は Issue と PR で完結できる。
@@ -30,6 +40,12 @@ WSL では必要に応じて nvm を読み込み、`.nvmrc` の Node.js 24 と p
 | 合格 | 必要な確認がすべて期待どおり |
 
 例として、1条件に対するテスト3件が成功しても必要な実機確認が残れば **0 / 1、未実施**。追加コミット時は影響する検証を未確認に戻し、再利用できる結果には理由と元の SHA を添える。最新差分の独立レビューと[マージ判定](ai/ai-collaboration.md)を更新する。
+
+### 既存の結果を照合するとき
+
+- `gh pr view <番号> --json title,body,headRefOid,baseRefName,comments,reviews,statusCheckRollup` と `gh api repos/{owner}/{repo}/pulls/<番号> --jq '[.base.sha,.head.sha]'` で対象を固定する。`gh pr diff <番号>` と証跡を確認後も同じ組か照合する。変化したら影響を再評価する。
+- 共通手順の「未確認」は案件表の「未実施」に対応させ、未実行・証跡不足・対象版不明などの理由を必ず添える。母数を確定できなければ「算出不能」とし、未定義 ID を分母に加えない。
+- 品質判定では同じ対象・承認範囲の照合結果を再利用する。なければ条件照合だけを一度行い、判定側へ戻す。条件照合から品質判定を再度呼ばない。判定には下記の必須チェックと最新差分の独立レビューも必要。
 
 ## 必須チェックと本番反映
 
