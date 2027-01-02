@@ -9,6 +9,8 @@
 
 ## 依頼の目的から入口を選ぶ
 
-[利用できる入口](docs/ai/harness.md#利用できる入口)を確認する。UI に関する相談でも設計案の比較は `plan`、既存 Issue の実装計画は `issue-start`。PR の受入条件の照合は `trace-check`、マージ可否の判断は `quality-check` を先に使う。差分そのものの独立評価は `pr-review` で行う。
+[利用できる入口](docs/ai/harness.md#利用できる入口)を確認する。UI に関する相談でも設計案の比較は `plan`、既存 Issue の実装計画は `issue-start`。PR の受入条件の照合は `trace-check`、マージ可否の判断は `quality-check` を先に使う。
+
+承認済み計画の実装は `implement`、PR 本文案・作成・更新は `pr`、引き継ぎは `handoff`。独立レビューの進行・担当選定は `review`、差分の独立評価1回は `pr-review`、既存指摘の修正は `review-fix`。評価だけなら修正・投稿しない。
 
 結果は日本語で、判断理由、変更箇所、検証結果、未確認事項と次の一手を示す。私的データや秘密情報は転載しない。
